@@ -36,6 +36,12 @@ describe('every page', () => {
     expect(html).toContain('<meta name="twitter:card" content="summary_large_image" />');
   });
 
+  it.each(PAGES)('%s loads the heading font early, so titles don\'t flash in another font first', (page) => {
+    expect(read(page)).toContain(
+      '<link rel="preload" href="./fonts/fredoka-700.woff2" as="font" type="font/woff2" crossorigin />',
+    );
+  });
+
   it.each(PAGES)('%s fits a phone\'s screen', (page) => {
     expect(read(page)).toContain('<meta name="viewport" content="width=device-width, initial-scale=1" />');
   });
