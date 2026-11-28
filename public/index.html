@@ -24,6 +24,12 @@
     <meta name="apple-mobile-web-app-title" content="Homebody Hollow" />
     <link rel="preload" href="./fonts/fredoka-700.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./styles.css" />
+    <!-- The game's scripts, all fetched at once, not each waiting on the one
+         that loads it (test/pages.test.js keeps this list complete). -->
+    <link rel="modulepreload" href="./script.js" />
+    <link rel="modulepreload" href="./game/cottages.js" />
+    <link rel="modulepreload" href="./game/furniture.js" />
+    <link rel="modulepreload" href="./game/ground.js" />
   </head>
   <body>
     <!-- The cottages, standing on the grass by a dirt road, both drawn by
