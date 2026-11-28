@@ -1,7 +1,7 @@
 // Checks the things every page shares, and that every link and file a page
 // points at is really there.
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { read } from './helpers.js';
 
@@ -40,6 +40,24 @@ describe('every page', () => {
     expect(read(page)).toContain(
       '<link rel="preload" href="./fonts/fredoka-700.woff2" as="font" type="font/woff2" crossorigin />',
     );
+  });
+
+  it.each(PAGES)('%s fetches all its scripts at once: a preload for each one it loads, and no more', (page) => {
+    const html = read(page);
+    const entry = html.match(/<script type="module" src="\.\/([^"]+)"/)[1];
+    // Every script the page's script loads, and every one those load...
+    const needed = new Set();
+    const visit = (file) => {
+      if (needed.has(file)) return;
+      needed.add(file);
+      for (const [, dep] of read(file).matchAll(/^import [^;]*? from '(\.\/[^']+)';/gm)) {
+        visit(join(dirname(file), dep).replaceAll('\\', '/'));
+      }
+    };
+    visit(entry);
+    const preloaded = [...html.matchAll(/<link rel="modulepreload" href="\.\/([^"]+)" \/>/g)].map((m) => m[1]);
+    expect(new Set(preloaded)).toEqual(needed);
+    expect(preloaded).toHaveLength(needed.size);
   });
 
   it.each(PAGES)('%s fits a phone\'s screen', (page) => {
