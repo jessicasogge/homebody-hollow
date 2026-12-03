@@ -74,7 +74,7 @@ then open <http://localhost:3009>.
 ## Tests
 
 ```sh
-npm install         # once, for the test tools
+npm ci              # once, for the test tools (the versions in package-lock.json)
 npm test            # run the tests
 npm run test:watch  # rerun them as you change things
 npm run test:coverage
@@ -84,6 +84,10 @@ The tests in `test/` load each real page into a simulated browser page
 (jsdom) and check what you'd see and where each button and card takes you.
 They also start the local server and check it serves the game, on port
 3009, and nothing outside `public/`.
+
+`package-lock.json` pins the exact versions of the test tools, so the tests
+run the same everywhere. To update them, run `npm update` and commit the
+changed lockfile.
 
 `npm run test:coverage` also fails if the tests stop running every line of
 the game. GitHub runs it on every pull request, and before every deploy.

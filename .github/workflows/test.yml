@@ -23,5 +23,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install # no package-lock.json in the repo, so not npm ci
+          cache: npm # reuse downloaded packages between runs
+      - run: npm ci # exactly the versions in package-lock.json
       - run: npm run test:coverage # the same check the deploy runs
