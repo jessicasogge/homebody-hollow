@@ -4,4 +4,3 @@ node_modules/
 npm-debug.log*
 dist/
 coverage/
-package-lock.json
